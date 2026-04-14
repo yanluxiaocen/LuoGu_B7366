@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main() {
+    int n, T;
+    scanf("%d %d", &n, &T);
+
+    int a[10005], b[10005];
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+
+    for (int t = 0; t < T; t++) {
+        int k;
+        scanf("%d", &k);
+
+        int idx = 0;
+        // 按余数分组，余数从 1 到 k
+        for (int r = 1; r <= k; r++) {
+            // 取原位置 r-1, r-1+k, r-1+2k, ...（0-based）
+            for (int i = r - 1; i < n; i += k) {
+                b[idx++] = a[i];
+            }
+        }
+        // 更新 a
+        for (int i = 0; i < n; i++) {
+            a[i] = b[i];
+        }
+    }
+
+    // 输出
+    for (int i = 0; i < n; i++) {
+        printf("%d", a[i]);
+        if (i < n - 1) printf(" ");
+    }
+    printf("\n");
+
+    return 0;
+}
